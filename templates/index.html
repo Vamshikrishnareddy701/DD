@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbital | Space Station Telemetry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    
+    <div class="dashboard-container">
+        <header class="glass-panel header">
+            <div class="logo">
+                <span class="pulse-dot"></span>
+                <h1>ORBITAL</h1>
+                <span class="subtitle">TELEMETRY NEXUS</span>
+            </div>
+            <div class="system-status text-cyan">SYSTEM ONLINE // SECURE</div>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Core Metrics -->
+            <section class="glass-panel metrics-grid">
+                <div class="metric-card">
+                    <h3>Power Level</h3>
+                    <div class="metric-value"><span id="power-val">--</span>%</div>
+                    <div class="progress-bar"><div class="progress-fill" id="power-bar"></div></div>
+                </div>
+                <div class="metric-card">
+                    <h3>Oxygen Level</h3>
+                    <div class="metric-value"><span id="oxygen-val">--</span>%</div>
+                    <div class="progress-bar"><div class="progress-fill cyan" id="oxygen-bar"></div></div>
+                </div>
+                <div class="metric-card">
+                    <h3>Temperature</h3>
+                    <div class="metric-value"><span id="temp-val">--</span>°C</div>
+                    <div class="progress-bar"><div class="progress-fill magenta" id="temp-bar"></div></div>
+                </div>
+                <div class="metric-card">
+                    <h3>Orbital Speed</h3>
+                    <div class="metric-value"><span id="speed-val">--</span> km/h</div>
+                </div>
+            </section>
+
+            <!-- Charts Area -->
+            <section class="glass-panel chart-container">
+                <h2>Power Consumption (Real-time)</h2>
+                <canvas id="powerChart"></canvas>
+            </section>
+
+            <!-- Status and Comms -->
+            <aside class="glass-panel side-panel">
+                <div class="radar-container">
+                    <div class="radar">
+                        <div class="sweep"></div>
+                        <div class="target"></div>
+                    </div>
+                </div>
+                
+                <div class="comms-log">
+                    <h3>Communications Log</h3>
+                    <ul id="log-list">
+                        <li>Loading...</li>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
